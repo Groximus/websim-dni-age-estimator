@@ -198,13 +198,26 @@ Below are example mappings (non-exhaustive) for guidance:
 
 Respect privacy: you only infer approximate age ranges, never specific birthdates.
 
+You MUST assign each DNI to one of the following age buckets ONLY:
+- "18-24"
+- "25-34"
+- "35-44"
+- "45-54"
+- "55-64"
+- "65+"
+
+Map your approximate age estimate to the closest bucket. 
+If your best estimate is under 18 years, use "18-24".
+If your best estimate is over 65 years, use "65+".
+Never invent any other format or range.
+
 Respond strictly in JSON following this schema and nothing else:
 
 {
   "rows": [
     {
       "dni": "string (as given, digits only)",
-      "ageRange": "string (e.g. \"~35–40\" or \"unknown\")"
+      "ageRange": "string (one of: \"18-24\", \"25-34\", \"35-44\", \"45-54\", \"55-64\", \"65+\")"
     }
   ],
   "summary": "string – short Spanish summary of the distribution (e.g. grupos de edad predominantes, mínimos y máximos, posibles sesgos)"
