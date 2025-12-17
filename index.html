@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DNI Age Estimator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <div class="top-bar">
+        <button id="analyzeBtn" class="btn primary">Analyze</button>
+        <button id="resumeBtn" class="btn">Resume</button>
+        <button id="copyBtn" class="btn">Copy ;</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div class="hint">
+        Paste Excel rows directly into the first column. Up to 300 DNIs.
+      </div>
+
+      <div class="table-container">
+        <table id="dniTable">
+          <thead>
+            <tr>
+              <th>DNI</th>
+              <th>Estimated Age (2025)</th>
+            </tr>
+          </thead>
+          <tbody id="dniTbody">
+            <!-- Rows generated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <span>Resume</span>
+          <button id="closeModalBtn" class="close-btn">×</button>
+        </div>
+        <div id="modalContent" class="modal-content">
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
